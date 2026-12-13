@@ -1,155 +1,303 @@
 <div align="center">
 
-# GPT-6.3 & Gemini 全模型上下文注入管理工具（chao）
+# chao v4.5.1 · GPT-6.3 Astra / Gemini Neon XHigh
 
-**面向 Windows 10/11 的 GPT-6.3、Gemini CLI、Codex、Claude Code、Cursor、DeepSeek 等全模型上下文一键配置、自定义 `.md` 注入与无损还原工具**
+**双引擎安全注入 · 自定义 `.md` 导入 · 自动备份与无损还原 · 浅/深磨砂界面 · Windows 便携免安装**
 
-[![Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white)](#快速开始)
-[![Release](https://img.shields.io/github/v/release/zzz178493/gpt6.3-gemini-chao?label=Release&color=6d5dfc)](https://github.com/zzz178493/gpt6.3-gemini-chao/releases/latest)
-[![Electron](https://img.shields.io/badge/Desktop-Electron-47848F?logo=electron&logoColor=white)](#项目结构)
-[![CI](https://img.shields.io/github/actions/workflow/status/zzz178493/gpt6.3-gemini-chao/verify.yml?label=Windows%20CI)](https://github.com/zzz178493/gpt6.3-gemini-chao/actions)
+核心提供 **GPT-6.3 Astra** 与 **Gemini Neon XHigh** 双旗舰全局上下文一键管理工作台，支持随包内置模板与任意本地 UTF-8 `.md` 文件安全写入独立管理区块，保留原文件 UTF-8 BOM 并提供 SHA-256 防篡改备份与一键无损卸载。配套 [chaoapi.com](https://chaoapi.com/register) 满血中转站与永久免费 QQ 群 `1132887069`，桌面端统一集成 **Gemini CLI**、**GPT-6.3**、**Codex**、**Claude Code**、**Cursor**、**ZCode**、**WorkBuddy（国际/国内版）**、**DeepSeek Harness** 与 **豆包** 入口。
+
+[**📖 新手保姆级教程 ↓**](#新手保姆级教程) · [**🔥 满血中转站 ↗**](https://chaoapi.com/register) · [**⬇️ 下载安装包 ↓**](#已发布安装包) · [**📋 安装入口路径表 ↓**](#安装入口列表) · [**💬 官方 QQ 群 ↓**](#官方社群与反馈)
+
+[核心旗舰方案](#模型焦点) · [功能与直达入口](#功能与直达入口) · [双主题界面预览](#双主题界面预览) · [安全备份与编码保护](#安全备份与编码保护) · [沙盒自动化验证](#沙盒自动化验证) · [源码与本地构建](#源码运行与本地构建)
+
+<sub>已发布版本：Windows x64 便携版 `v4.5.1` · 官网中转 [chaoapi.com](https://chaoapi.com/register) · QQ 群 [`1132887069`](https://qm.qq.com/q/OxEVRubrc4) · [![Windows CI](https://img.shields.io/github/actions/workflow/status/zzz178493/gpt6.3-gemini-chao/verify.yml?style=flat-square&label=Windows%20CI)](https://github.com/zzz178493/gpt6.3-gemini-chao/actions)</sub>
 
 </div>
 
----
+<table id="模型焦点">
+  <tr>
+    <th align="left" width="50%">✦ 核心旗舰 · GPT-6.3 Astra</th>
+    <th align="left" width="50%">✦ 核心旗舰 · Gemini Neon XHigh</th>
+  </tr>
+  <tr>
+    <td><strong>内置合规工程版 Astra。</strong>通过 <code>install-gpt63.ps1</code> 写入 <code>~/.codex/AGENTS.md</code> 独立管理区块，<strong>GPT-6.3</strong> 与 <strong>Codex</strong> 双入口均开箱即用；同时内置轻量默认模板，并支持在界面中直接选择任意本地 UTF-8 <code>.md</code> 文件替换注入。</td>
+    <td><strong>内置 Gemini Neon XHigh。</strong>通过 <code>install-gemini-cli.ps1</code> 写入 <code>~/.gemini/GEMINI.md</code> 独立管理区块，同时内置 <code>gemini-cli.md</code> 通用中文开发上下文，支持任意本地 <code>.md</code> 导入、幂等切换与侧边栏实时状态检测。</td>
+  </tr>
+  <tr>
+    <td colspan="2"><strong>多客户端统一面板与安全底座：</strong>除 <strong>GPT-6.3</strong>、<strong>Codex</strong>、<strong>Gemini CLI</strong> 完整实装一键注入/卸载外，桌面端同时提供 <strong>Skills 开关管理</strong>、<strong>Codex 一键重启</strong>、<strong>浅/深色磨砂外观切换</strong>，并预留 <strong>Claude Code</strong>、<strong>Cursor</strong>、<strong>ZCode</strong>、<strong>WorkBuddy（国际/国内版）</strong>、<strong>DeepSeek Harness</strong>、<strong>豆包</strong> 管理入口。</td>
+  </tr>
+</table>
 
-## 它能做什么？
-
-`chao` 专为本地使用 **Gemini CLI** 和 **GPT-6.3 / Codex** 的开发者设计，把原本繁琐、容易写坏配置文件的全局上下文（`GEMINI.md` / `AGENTS.md`）管理变成一键可视化操作：
-
-- **Gemini CLI 一键注入**
-  - 内置 **Gemini Neon XHigh** 与 **Gemini 通用上下文** 两套开箱即用方案。
-  - 自动写入 `~/.gemini/GEMINI.md` 的独立管理区块（`<!-- chao-gemini-context:start -->`），绝不覆盖你原有的全局配置。
-- **GPT-6.3 / Codex 一键注入**
-  - 内置合规工程版 **GPT-6.3 Astra**（持久化工程执行、技术深度与输出规范）与 **通用默认模板**。
-  - 自动写入 `~/.codex/AGENTS.md` 独立管理区块（`<!-- chao-gpt63-context:start -->`），**GPT-6.3** 与 **Codex** 标签页均开箱可用。
-- **支持导入任意本地 `.md` 文件**
-  - 界面内置「选择本地 .md」文件选择器，支持将你自己的任意 UTF-8 Markdown 提示词/规范文件安全注入到 Gemini CLI 或 GPT-6.3。
-- **自动备份、防篡改校验与无损卸载**
-  - 首次注入前自动备份原始文件并记录 SHA-256 哈希；重复注入或切换方案只更新管理区块，不产生重复内容。
-  - 点击一键卸载时：若你未手工改过文件，则**逐字节还原原文件**；若你后来在区块外追加了自己的内容，则**仅移除管理区块、完整保留你的编辑**。
-- **严格编码安全保护**
-  - 完整保留原有 UTF-8 BOM；遇到 UTF-16 / UTF-32、非法 UTF-8、重复标记或被篡改的备份路径会自动拒绝写入，保证原文件零损坏。
-  - 修复正则 `$` 元字符替换隐患，即使 Markdown 内含 `$&`、`$1`、`$$`、`$HOME` 等代码片段也能逐字无损注入。
-- **现代化浅色 / 深色双主题界面**
-  - 磨砂玻璃卡片排版、侧边栏实时注入绿点、顶部目标文件路径条、UTF-8 无乱码实时日志与底栏一键切换浅/深色外观。
-
----
-
-## 界面预览
+## 功能与直达入口
 
 <table>
   <tr>
-    <td align="center"><b>浅色模式 · Gemini CLI 注入</b></td>
-    <td align="center"><b>深色模式 · GPT-6.3 注入</b></td>
+    <th align="left" width="24%">服务与模块</th>
+    <th align="left" width="50%">核心亮点与交付方式</th>
+    <th align="left" width="26%">直达入口</th>
   </tr>
   <tr>
-    <td><img src="./docs/images/preview-gemini-light.png" alt="Gemini CLI 浅色界面预览" /></td>
-    <td><img src="./docs/images/preview-gpt63-dark.png" alt="GPT-6.3 深色界面预览" /></td>
+    <td><strong>⬇️ Windows 便携版桌面端</strong></td>
+    <td>解压即用的 <strong>chao v4.5.1</strong>（Electron x64），内置全部 PowerShell 注入器、模板与一键零残留卸载脚本，无需配置 Node/Python 环境。</td>
+    <td><a href="https://github.com/zzz178493/gpt6.3-gemini-chao/releases/latest"><strong>前往 Releases 下载 ↗</strong></a></td>
+  </tr>
+  <tr>
+    <td><strong>📂 自定义本地 <code>.md</code> 注入</strong></td>
+    <td>在 Gemini CLI / GPT-6.3 / Codex 面板点击「选择本地 .md」，自动校验 UTF-8 编码与大小上限，使用字面索引切片写入（含 <code>$&amp;</code> / <code>$1</code> / <code>$$</code> 亦零损坏）。</td>
+    <td><a href="#新手保姆级教程"><strong>查看图文使用步骤 ↓</strong></a></td>
+  </tr>
+  <tr>
+    <td><strong>🔥 chao 满血中转站</strong></td>
+    <td>配套中转服务入口，点击桌面端侧边栏「满血中转站」或右侧链接直达注册使用。</td>
+    <td><a href="https://chaoapi.com/register"><strong>打开 chaoapi.com ↗</strong></a></td>
+  </tr>
+  <tr>
+    <td><strong>💬 永久免费 QQ 交流群</strong></td>
+    <td>版本更新通知、配置答疑、自定义 <code>.md</code> 使用交流都在群里，欢迎直接加群。</td>
+    <td><a href="https://qm.qq.com/q/OxEVRubrc4"><strong>QQ 群 <code>1132887069</code> ↗</strong></a></td>
+  </tr>
+</table>
+
+<details>
+<summary>使用说明与免责声明（点击展开查看条款）</summary>
+
+- 本项目为本地运行的开源桌面配置与 Markdown 上下文管理工具，所有读写、备份与恢复操作均在本机完成，不上传任何用户文件或配置。
+- 本项目仅供合法的软件工程开发、教育学习与授权技术研究使用；请严格遵守所在国家/地区法律法规及对应平台服务条款。
+- 用户通过「选择本地 .md」自行导入的第三方 Markdown 文件由使用者自行审核并承担全部责任。
+- 第三方依赖许可证副本完整保留于 [`third_party/`](./third_party/) 与 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)。
+
+</details>
+
+---
+
+## 双主题界面预览
+
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="./docs/images/preview-gemini-light.png"><img src="./docs/images/preview-gemini-light.png" alt="Gemini CLI 浅色磨砂界面" /></a></td>
+    <td width="50%" align="center"><a href="./docs/images/preview-gpt63-dark.png"><img src="./docs/images/preview-gpt63-dark.png" alt="GPT-6.3 深色磨砂界面" /></a></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>浅色磨砂主题 · Gemini CLI 一键注入与实时状态绿点</sub></td>
+    <td align="center"><sub>深色磨砂主题 · GPT-6.3 Astra 注入与 UTF-8 实时终端日志</sub></td>
   </tr>
 </table>
 
 ---
 
-## 快速开始
+## 新手保姆级教程
 
-### 方式一：下载便携版直接使用（推荐）
+<table>
+  <tr>
+    <th align="left" width="14%">步骤</th>
+    <th align="left" width="86%">操作说明</th>
+  </tr>
+  <tr>
+    <td><strong>第 1 步</strong></td>
+    <td>前往 <a href="https://github.com/zzz178493/gpt6.3-gemini-chao/releases/latest"><strong>Releases 最新版本</strong></a>，下载 <code>CHAO_PORTABLE_v4.5.1_win64.zip</code>（约 120 MB）。</td>
+  </tr>
+  <tr>
+    <td><strong>第 2 步</strong></td>
+    <td>将压缩包解压到本地任意目录，双击 <code>chao.exe</code> 打开界面，阅读使用须知后点击「我同意并继续」。</td>
+  </tr>
+  <tr>
+    <td><strong>第 3 步</strong></td>
+    <td>在左侧选择 <strong>Gemini CLI</strong>、<strong>GPT-6.3</strong> 或 <strong>Codex</strong>；直接选内置方案，或点虚线框里的 <strong>「选择本地 .md」</strong> 导入你自己的 UTF-8 <code>.md</code> 文件，然后点击 <strong>「立即安装」</strong>。</td>
+  </tr>
+  <tr>
+    <td><strong>第 4 步</strong></td>
+    <td>顶部弹出绿色「注入成功」提示且侧边栏亮起状态绿点后，重启对应 CLI / 客户端即可生效；如需还原，点击右侧卸载按钮或运行根目录 <code>卸载-便携版.bat</code> 即可无损恢复。</td>
+  </tr>
+</table>
 
-1. 前往 [Releases 最新版本](https://github.com/zzz178493/gpt6.3-gemini-chao/releases/latest) 下载 `CHAO_PORTABLE_v4.5.1_win64.zip`。
-2. 解压到本地任意目录后双击运行 `chao.exe`。
-3. 在左侧选择 **Gemini CLI** 或 **GPT-6.3**：
-   - 直接选用内置方案，或点击 **「选择本地 .md」** 载入你自己的 `.md` 文件。
-   - 点击 **「立即安装」**，等待绿色提示「注入成功」后重启对应 CLI / 桌面端即可生效。
-4. 如需彻底卸载程序与全部管理区块，可直接点击界面卸载按钮，或双击便携版根目录下的 `卸载-便携版.bat`。
+---
 
-### 方式二：命令行独立运行注入脚本
+## 已发布安装包
+
+<table id="已发布安装包">
+  <tr>
+    <th align="left">系统</th>
+    <th align="left">版本</th>
+    <th align="left">说明</th>
+    <th align="left">下载安装包</th>
+  </tr>
+  <tr>
+    <td><strong>Windows 10 / 11 (x64)</strong></td>
+    <td><code>v4.5.1</code></td>
+    <td>chao 桌面便携版（免安装，内置 Gemini CLI &amp; GPT-6.3 注入器、模板与零残留卸载脚本）</td>
+    <td><a href="https://github.com/zzz178493/gpt6.3-gemini-chao/releases/download/v4.5.1/CHAO_PORTABLE_v4.5.1_win64.zip"><strong>下载 CHAO_PORTABLE_v4.5.1_win64.zip ↗</strong></a></td>
+  </tr>
+  <tr>
+    <td><strong>全部历史版本与校验值</strong></td>
+    <td><code>latest</code></td>
+    <td>查看版本更新日志、SHA-256 校验值与源码归档</td>
+    <td><a href="https://github.com/zzz178493/gpt6.3-gemini-chao/releases/latest"><strong>打开 Releases 页面 ↗</strong></a></td>
+  </tr>
+</table>
+
+<details id="源码运行与本地构建">
+<summary>展开查看：命令行独立注入、源码构建与本地重打包命令</summary>
+
+### 命令行独立注入 / 卸载（无需打开桌面端）
 
 ```powershell
-# Gemini CLI：注入内置 Gemini Neon XHigh
+# Gemini CLI：注入内置 Gemini Neon XHigh（也可替换为你的本地 .md 路径）
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install-gemini-cli.ps1 `
   -SourcePrompt .\prompts\gemini-neon-xhigh.md `
   -PromptLabel "Gemini Neon XHigh"
 
-# Gemini CLI：卸载并无损还原
+# Gemini CLI：无损卸载
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install-gemini-cli.ps1 -Uninstall
 
-# GPT-6.3：注入内置 GPT-6.3 Astra（合规工程版）或任意本地 UTF-8 .md 文件
+# GPT-6.3 / Codex：注入内置 GPT-6.3 Astra（也可替换为你的本地 .md 路径）
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install-gpt63.ps1 `
   -SourcePrompt .\prompts\gpt-6-3-astra.md `
   -PromptLabel "GPT-6.3 Astra"
 
-# GPT-6.3：卸载并无损还原
+# GPT-6.3 / Codex：无损卸载
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install-gpt63.ps1 -Uninstall
 ```
 
----
-
-## 项目结构
-
-```text
-.
-├── .github/
-│   ├── ISSUE_TEMPLATE/         # Bug 反馈与功能建议表单
-│   ├── PULL_REQUEST_TEMPLATE.md
-│   ├── RELEASE_TEMPLATE.md     # GitHub Release 发布模板
-│   └── workflows/verify.yml    # GitHub Actions Windows 自动化构建与沙盒测试
-├── electron/
-│   ├── main.cjs                # Electron 主进程（IPC、状态检测、UTF-8 校验、沙盒测试钩子）
-│   └── preload.cjs             # contextBridge 安全桥接层
-├── renderer/
-│   ├── app-ui.js               # 可读可维护的渲染层 UI 源码
-│   ├── chao-theme.css          # 浅色/深色毛玻璃主题与响应式排版样式
-│   └── vendor/                 # React 运行时与基础设计 Token
-├── dist/                       # 装配后的渲染层产物（由 scripts/assemble-dist.mjs 生成）
-├── prompts/                    # 随包内置上下文模板
-│   ├── gemini-neon-xhigh.md
-│   ├── gemini-cli.md
-│   ├── gpt-6-3-astra.md
-│   └── gpt-6-3-default.md
-├── scripts/
-│   ├── assemble-dist.mjs       # 零依赖重建 dist/ 渲染层产物
-│   ├── repack-portable.mjs     # 重打包 app.asar 并更新 chao.exe 完整性哈希与 PE CheckSum
-│   ├── portable-uninstall.ps1  # 便携版零残留卸载脚本
-│   └── 卸载-便携版.bat
-├── tests/
-│   ├── verify-installers.ps1   # Gemini CLI + GPT-6.3 隔离沙盒回归测试（34 动作 / 16 断言）
-│   ├── verify-gemini-cli.ps1   # Gemini CLI 独立沙盒回归测试（17 动作 / 12 断言）
-│   └── verify-gui-sandbox.mjs  # 便携版 chao.exe 隔离沙盒端到端 GUI 验收
-├── install-gemini-cli.ps1      # Gemini CLI 全局上下文安装/卸载脚本
-├── install-gpt63.ps1           # GPT-6.3 全局上下文安装/卸载脚本
-├── docs/                       # 界面预览图与归档说明
-├── third_party/                # 第三方开源许可证声明
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── SECURITY.md
-└── package.json
-```
-
----
-
-## 本地构建与沙盒验证
+### 源码二次开发与沙盒测试
 
 ```bash
-# 1. 修改 renderer/ 后重建 dist/ 并进行语法检查
+# 修改 renderer/app-ui.js 或 renderer/chao-theme.css 后重建 dist/ 并语法校验
 npm run build:renderer
 npm run check
 
-# 2. 运行隔离沙盒回归测试（仅操作临时目录，不修改真实用户配置）
+# 运行隔离沙盒回归测试（34 动作 / 16 断言，仅操作临时目录，不修改本机配置）
 npm run test:installers
 
-# 3. 重打包便携版并运行真实 chao.exe 沙盒 GUI 端到端验收
+# 本地重打包便携版并跑真实 chao.exe 6 轮沙盒 GUI 端到端验收
 node scripts/repack-portable.mjs <便携版目录>
 node tests/verify-gui-sandbox.mjs <便携版目录>
 ```
 
----
-
-## 安全与声明
-
-- 所有配置读取、注入、备份与卸载均在本地完成，不上传任何用户文件或配置数据。
-- 用户自行选择并导入的第三方 Markdown 文本由使用者自行审核与负责；本仓库默认不预装包含安全绕过、恶意软件或滥用指令的提示词。
-- 漏洞汇报请查看 [SECURITY.md](./SECURITY.md)；第三方依赖许可证保留在 [third_party/](./third_party/) 与 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
+</details>
 
 ---
 
-**交流与反馈**：[提交 Issue](https://github.com/zzz178493/gpt6.3-gemini-chao/issues) · QQ 群 `1132887069`
+## 安全备份与编码保护
+
+<table>
+  <tr>
+    <th align="left" width="50%">防损坏与防篡改机制</th>
+    <th align="left" width="50%">沙盒自动化验证（GitHub Actions 实测）</th>
+  </tr>
+  <tr>
+    <td>
+      <ul>
+        <li><strong>独立标记区块</strong>：仅管理 <code>&lt;!-- chao-*-context:start/end --&gt;</code> 区间，不覆盖原有内容。</li>
+        <li><strong>原文件备份 + SHA-256</strong>：首次注入自动备份到 <code>.chao-managed/</code>，卸载前校验路径与哈希。</li>
+        <li><strong>保留用户编辑</strong>：未改动则逐字节还原；区块外新增的个人内容卸载时完整保留。</li>
+        <li><strong>严格编码校验</strong>：保留 UTF-8 BOM，拒绝 UTF-16 / UTF-32 / 非法 UTF-8 / 重复标记。</li>
+      </ul>
+    </td>
+    <td>
+      <ul>
+        <li><strong>安装器全量回归</strong>（<code>verify-installers.ps1</code>）：<strong>34 动作 / 16 断言 PASS</strong>。</li>
+        <li><strong>Gemini 独立回归</strong>（<code>verify-gemini-cli.ps1</code>）：<strong>17 动作 / 12 断言 PASS</strong>。</li>
+        <li><strong>实机 GUI 沙盒</strong>（<code>verify-gui-sandbox.mjs</code>）：<strong>6/6 轮 PASS</strong>，浅/深色主题与磁盘内容逐字校验通过。</li>
+        <li><strong>云端 CI + 自动发版</strong>：推送自动校验，打 <code>v*</code> 标签自动构建便携版 ZIP。</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 安装入口列表
+
+<table id="安装入口列表">
+  <tr>
+    <th align="left">#</th>
+    <th align="left">目标模型 / 客户端</th>
+    <th align="left">Windows 配置路径</th>
+    <th align="left">写入文件</th>
+    <th align="left">当前支持状态</th>
+  </tr>
+  <tr>
+    <td>01</td>
+    <td><strong>Gemini CLI</strong></td>
+    <td><code>%USERPROFILE%\.gemini</code></td>
+    <td><code>GEMINI.md</code></td>
+    <td><strong>内置完整支持</strong>（Neon XHigh / 通用 / 自定义 <code>.md</code>）</td>
+  </tr>
+  <tr>
+    <td>02</td>
+    <td><strong>GPT-6.3</strong></td>
+    <td><code>%USERPROFILE%\.codex</code>（支持 <code>CODEX_HOME</code>）</td>
+    <td><code>AGENTS.md</code></td>
+    <td><strong>内置完整支持</strong>（Astra 工程版 / 默认 / 自定义 <code>.md</code>）</td>
+  </tr>
+  <tr>
+    <td>03</td>
+    <td><strong>Codex</strong></td>
+    <td><code>%USERPROFILE%\.codex</code></td>
+    <td><code>AGENTS.md</code> + Skills 管理</td>
+    <td><strong>内置完整支持</strong>（直连 <code>install-gpt63.ps1</code> + 一键重启）</td>
+  </tr>
+  <tr>
+    <td>04</td>
+    <td>Claude Code</td>
+    <td><code>%USERPROFILE%\.claude</code></td>
+    <td><code>CLAUDE.md</code></td>
+    <td>界面预留入口（依赖对应脚本）</td>
+  </tr>
+  <tr>
+    <td>05</td>
+    <td>Cursor</td>
+    <td>Cursor 全局 User Rules</td>
+    <td>User Rules</td>
+    <td>界面预留入口（依赖对应脚本）</td>
+  </tr>
+  <tr>
+    <td>06</td>
+    <td>ZCode</td>
+    <td><code>%USERPROFILE%\.zcode</code></td>
+    <td><code>AGENTS.md</code></td>
+    <td>界面预留入口（依赖对应脚本）</td>
+  </tr>
+  <tr>
+    <td>07</td>
+    <td>WorkBuddy（国际 / 国内版）</td>
+    <td><code>.workbuddy-ai</code> / <code>.workbuddy</code></td>
+    <td>云记忆 + <code>MEMORY.md</code></td>
+    <td>界面预留入口（含守护逻辑）</td>
+  </tr>
+  <tr>
+    <td>08</td>
+    <td>DeepSeek Harness</td>
+    <td><code>%USERPROFILE%\.dsh</code></td>
+    <td><code>AGENTS.md</code></td>
+    <td>界面预留入口（依赖对应脚本）</td>
+  </tr>
+  <tr>
+    <td>09</td>
+    <td>豆包（Doubao）</td>
+    <td>客户端云端全局记忆</td>
+    <td>全局记忆</td>
+    <td>界面预留入口（依赖对应脚本）</td>
+  </tr>
+</table>
+
+---
+
+## 官方社群与反馈
+
+<table id="官方社群与反馈" align="center">
+  <tr>
+    <th align="center" width="260">💬 永久免费 QQ 交流群</th>
+    <th align="center" width="260">🔥 chao 满血中转站</th>
+    <th align="center" width="260">🐛 问题反馈与建议</th>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://qm.qq.com/q/OxEVRubrc4"><strong>群号 <code>1132887069</code> ↗</strong></a><br /><sub>更新通知 · 新手答疑 · 交流分享</sub></td>
+    <td align="center"><a href="https://chaoapi.com/register"><strong><code>chaoapi.com</code> ↗</strong></a><br /><sub>快捷注册 · 配套使用</sub></td>
+    <td align="center"><a href="https://github.com/zzz178493/gpt6.3-gemini-chao/issues"><strong>GitHub Issues ↗</strong></a><br /><sub>Bug 反馈 · 新目标建议</sub></td>
+  </tr>
+</table>
+
+<div align="center">
+<sub><a href="./CHANGELOG.md">更新日志</a> · <a href="./CONTRIBUTING.md">参与贡献</a> · <a href="./SECURITY.md">安全政策</a> · <a href="./THIRD_PARTY_NOTICES.md">第三方开源许可</a></sub>
+</div>
