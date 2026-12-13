@@ -1,0 +1,52 @@
+name: Verify chao Build and Installers
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Assemble renderer dist and verify JS syntax
+        shell: pwsh
+        run: |
+          node scripts/assemble-dist.mjs
+          node --check electron/main.cjs
+          node --check electron/preload.cjs
+          node --check dist/assets/index-D2DKiAoL.js
+
+      - name: Parse-check PowerShell scripts
+        shell: powershell
+        run: |
+          $scripts = @(
+            'install-gemini-cli.ps1',
+            'install-gpt63.ps1',
+            'scripts/portable-uninstall.ps1',
+            'tests/verify-gemini-cli.ps1',
+            'tests/verify-installers.ps1'
+          )
+          foreach ($s in $scripts) {
+            $tokens = $null; $errs = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $s).Path, [ref]$tokens, [ref]$errs) | Out-Null
+            if ($errs.Count -gt 0) {
+              $errs | ForEach-Object { Write-Error "$s : $($_.Message)" }
+              exit 1
+            }
+            Write-Output "PARSE OK: $s"
+          }
+
+      - name: Run isolated sandbox installer regression suites
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File tests/verify-gemini-cli.ps1
+          powershell -NoProfile -ExecutionPolicy Bypass -File tests/verify-installers.ps1

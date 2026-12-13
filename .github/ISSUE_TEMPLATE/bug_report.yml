@@ -1,0 +1,43 @@
+name: Bug 反馈
+description: 报告注入失败、界面显示异常或脚本报错
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: 感谢反馈！请填写下方信息以便快速复现与定位。
+  - type: dropdown
+    id: target
+    attributes:
+      label: 涉及目标
+      options:
+        - Gemini CLI
+        - GPT-6.3
+        - 桌面界面 / 排版
+        - 便携版卸载脚本
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 应用版本与系统环境
+      placeholder: 例如：chao v4.5.0 / Windows 11 24H2 / PowerShell 5.1
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开 chao.exe，切换到 ...
+        2. 选择内置方案 / 本地 .md 文件 ...
+        3. 点击「立即安装」后出现 ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 运行日志或报错截图
+      render: text
+      placeholder: 粘贴「运行状态与日志」面板的输出（请先去除个人敏感路径或隐私内容）

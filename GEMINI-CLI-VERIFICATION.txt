@@ -1,0 +1,22 @@
+Gemini CLI installer isolated verification
+Date: 2026-12-13
+Installer: install-gemini-cli.ps1
+Context input: gemini-cli.md
+Test driver: tests/verify-gemini-cli.ps1
+
+Result: PASS — 17 installer actions, 12 assertions.
+Expected-success actions (exit 0): new-install, new-uninstall, bom-install, bom-reinstall, bom-uninstall, edit-install, edit-uninstall, backup-path-rejected-install, backup-hash-rejected-install, target-path-rejected-install, duplicate-install.
+Expected-rejection actions (exit 1): utf16-rejected, invalid-utf8-rejected, backup-path-rejected-uninstall, backup-hash-rejected-uninstall, target-path-rejected-uninstall, duplicate-uninstall.
+
+Assertions passed:
+- Uninstall removed a file created by the installer.
+- UTF-8 BOM remained intact during install and uninstall restored the original fixture byte-for-byte.
+- Reinstall left exactly one managed marker block.
+- Uninstall preserved user text written outside the managed block.
+- UTF-16 and malformed UTF-8 inputs were rejected without changing the target bytes.
+- A backup path outside .chao-managed, a backup with a wrong SHA-256, and a mismatched TargetPath were rejected without changing GEMINI.md.
+- Duplicate managed markers were rejected without changing the file.
+
+The raw output, stderr, commands, isolated paths, and exit statuses from the observed run are recorded in the task workspace at gemini-package-validation-6/evidence.txt and actions.json. The isolated run used temporary directories; no real user Gemini configuration was modified.
+
+Not tested: launching Gemini CLI and confirming its context loading, launching the modified GUI, or rebuilding the EXE. Gemini support is in this source snapshot only.

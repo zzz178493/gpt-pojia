@@ -1,0 +1,16 @@
+{
+  "name": "chao",
+  "version": "4.5.1",
+  "description": "chao · 桌面上下文注入管理工具（支持 Gemini CLI 与 GPT-6.3）",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build:renderer": "node scripts/assemble-dist.mjs",
+    "test:installers": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/verify-installers.ps1",
+    "check": "node --check electron/main.cjs && node --check electron/preload.cjs && node --check dist/assets/index-D2DKiAoL.js"
+  },
+  "dependencies": {
+    "lucide-react": "^1.45.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}
