@@ -39,7 +39,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Stage clean app source and package Windows x64 portable
-        shell: powershell
+        shell: pwsh
         run: |
           $stage = Join-Path $env:RUNNER_TEMP 'chao-app-stage'
           $tools = Join-Path $env:RUNNER_TEMP 'chao-pack-tools'
@@ -92,7 +92,8 @@ jobs:
           Copy-Item install-gemini-cli.ps1, install-gpt63.ps1, gemini-cli.md -Destination $resDir -Force
           Copy-Item prompts\* -Destination $resPrompts -Force
           Copy-Item resources\icon.png -Destination $resDir -Force
-          Copy-Item scripts\portable-uninstall.ps1, scripts\卸载-便携版.bat -Destination $portDir -Force
+          Copy-Item scripts\portable-uninstall.ps1 -Destination $portDir -Force
+          Get-ChildItem -Path scripts -Filter '*.bat' | Copy-Item -Destination $portDir -Force
 
           # Create release ZIP
           $tag = if ("${{ github.event.inputs.tag }}") { "${{ github.event.inputs.tag }}" } else { "${{ github.ref_name }}" }
