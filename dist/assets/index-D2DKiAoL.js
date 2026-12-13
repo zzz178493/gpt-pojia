@@ -495,17 +495,6 @@ Error generating stack: `+a.message+`
             }),
             v.jsx("h1", { className: "settings-section-title", children: target.title }),
             v.jsx("p", { className: "app-page-sub", children: target.desc }),
-            targetPath &&
-              v.jsxs("div", {
-                className: "app-target-meta",
-                children: [
-                  v.jsxs("span", {
-                    className: "app-path-chip",
-                    title: targetPath,
-                    children: [v.jsx(Icons.fileText, { size: 13 }), "目标文件: ", targetPath],
-                  }),
-                ],
-              }),
           ],
         }),
 
@@ -610,9 +599,8 @@ Error generating stack: `+a.message+`
                       }),
                       v.jsx("div", {
                         className: "app-custom-md-desc",
-                        title: customMd ? customMd.path : "",
                         children: customMd
-                          ? customMd.path
+                          ? "已通过 UTF-8 校验，点击下方安装按钮即可写入独立管理区块"
                           : "点击右侧按钮选择你本机的任意 UTF-8 .md 文件，安全写入独立管理区块",
                       }),
                     ],
