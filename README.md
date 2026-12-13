@@ -55,7 +55,7 @@
 
 ### 方式一：下载便携版直接使用（推荐）
 
-1. 前往 [Releases 最新版本](https://github.com/zzz178493/gpt6.3-gemini-chao/releases/latest) 下载 `CHAO_PORTABLE_v4.5.1_2026-12-13.zip`。
+1. 前往 [Releases 最新版本](https://github.com/zzz178493/gpt6.3-gemini-chao/releases/latest) 下载 `CHAO_PORTABLE_v4.5.1_win64.zip`。
 2. 解压到本地任意目录后双击运行 `chao.exe`。
 3. 在左侧选择 **Gemini CLI** 或 **GPT-6.3**：
    - 直接选用内置方案，或点击 **「选择本地 .md」** 载入你自己的 `.md` 文件。
