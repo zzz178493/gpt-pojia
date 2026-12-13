@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: 安全漏洞私密汇报
-    url: https://github.com/zzz178493/gpt6.3-gemini-chao/security/advisories/new
+    url: https://github.com/zzz178493/gpt-pojia/security/advisories/new
     about: 如涉及路径校验、备份恢复或安全风险，请勿公开提交，请走私密通道。

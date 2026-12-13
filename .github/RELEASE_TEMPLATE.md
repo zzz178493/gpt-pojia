@@ -4,16 +4,16 @@
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/zzz178493/gpt6.3-gemini-chao/main/docs/images/preview-gemini-light.png" alt="Gemini CLI 浅色界面" /></td>
-    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/zzz178493/gpt6.3-gemini-chao/main/docs/images/preview-gpt63-dark.png" alt="GPT-6.3 深色界面" /></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/zzz178493/gpt-pojia/main/docs/images/preview-gemini-light.png" alt="Gemini CLI 浅色界面" /></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/zzz178493/gpt-pojia/main/docs/images/preview-gpt63-dark.png" alt="GPT-6.3 深色界面" /></td>
   </tr>
   <tr>
     <td align="center"><sub>浅色主题 · Gemini CLI 注入</sub></td>
     <td align="center"><sub>深色主题 · GPT-6.3 Astra 注入</sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/zzz178493/gpt6.3-gemini-chao/main/docs/images/preview-tutorial-light.png" alt="内置使用教程" /></td>
-    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/zzz178493/gpt6.3-gemini-chao/main/docs/images/preview-profile-dark.png" alt="个人中心深色模式" /></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/zzz178493/gpt-pojia/main/docs/images/preview-tutorial-light.png" alt="内置使用教程" /></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/zzz178493/gpt-pojia/main/docs/images/preview-profile-dark.png" alt="个人中心深色模式" /></td>
   </tr>
   <tr>
     <td align="center"><sub>内置使用教程</sub></td>
