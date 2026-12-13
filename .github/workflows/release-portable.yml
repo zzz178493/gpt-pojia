@@ -46,8 +46,17 @@ jobs:
           $outDir = Join-Path $env:RUNNER_TEMP 'chao-out'
           New-Item -ItemType Directory -Force -Path $stage, $tools, $outDir | Out-Null
 
-          # Copy minimal app files to pack into app.asar
-          Copy-Item package.json, variant.json -Destination $stage -Force
+          # Copy minimal app files to pack into app.asar (ensure author field for electron-packager)
+          $pkg = Get-Content package.json -Raw -Encoding UTF8 | ConvertFrom-Json
+          $stagePkg = [ordered]@{
+            name        = $pkg.name
+            version     = $pkg.version
+            description = $pkg.description
+            author      = 'chao'
+            main        = $pkg.main
+          }
+          [IO.File]::WriteAllText((Join-Path $stage 'package.json'), ($stagePkg | ConvertTo-Json -Depth 5), (New-Object System.Text.UTF8Encoding($false)))
+          Copy-Item variant.json -Destination $stage -Force
           Copy-Item electron, dist -Destination $stage -Recurse -Force
 
           # Install runtime packaging tools & convert icon.png -> icon.ico
