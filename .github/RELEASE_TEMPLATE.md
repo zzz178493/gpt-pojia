@@ -1,5 +1,26 @@
 # chao v4.5.1
 
+## 软件界面预览
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/zzz178493/gpt6.3-gemini-chao/main/docs/images/preview-gemini-light.png" alt="Gemini CLI 浅色界面" /></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/zzz178493/gpt6.3-gemini-chao/main/docs/images/preview-gpt63-dark.png" alt="GPT-6.3 深色界面" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>浅色主题 · Gemini CLI 注入</sub></td>
+    <td align="center"><sub>深色主题 · GPT-6.3 Astra 注入</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/zzz178493/gpt6.3-gemini-chao/main/docs/images/preview-tutorial-light.png" alt="内置使用教程" /></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/zzz178493/gpt6.3-gemini-chao/main/docs/images/preview-profile-dark.png" alt="个人中心深色模式" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>内置使用教程</sub></td>
+    <td align="center"><sub>个人中心与外观偏好</sub></td>
+  </tr>
+</table>
+
 ## 本次更新亮点
 
 - **新增 Gemini CLI 注入功能**：支持随包内置 `Gemini Neon XHigh` 与 `Gemini 通用上下文`，同时支持导入任意本地 UTF-8 `.md` 文件安全写入 `~/.gemini/GEMINI.md` 独立管理区块。
@@ -23,6 +44,4 @@
 
 | 文件 | SHA-256 |
 | :--- | :--- |
-| `CHAO_PORTABLE_v4.5.1_2026-12-13.zip` | `25AADFA767E0B3DDC238073BB6A11D45A5F136C47AFAFD080760312B8C6335F8` |
-| `chao.exe` | `C935397765B8C301427C0BB147394A39F316182EBD3B0253274A8D4DF116F3F0` |
-| `resources/app.asar` | `5B9E2F9FEB7ED856DE7D4938000B43A5FA32E066FA722FD4030D7368F9A0496B` |
+| `CHAO_PORTABLE_v4.5.1_win64.zip` | `509f12044852412699b1e1e1d788ba60a55396e872e819173ed6620f3b9474e2` |

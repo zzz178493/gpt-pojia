@@ -78,8 +78,16 @@
     <td width="50%" align="center"><a href="./docs/images/preview-gpt63-dark.png"><img src="./docs/images/preview-gpt63-dark.png" alt="GPT-6.3 深色磨砂界面" /></a></td>
   </tr>
   <tr>
-    <td align="center"><sub>浅色磨砂主题 · Gemini CLI 一键注入与实时状态绿点</sub></td>
-    <td align="center"><sub>深色磨砂主题 · GPT-6.3 Astra 注入与 UTF-8 实时终端日志</sub></td>
+    <td align="center"><sub>浅色磨砂主题 · Gemini CLI 一键注入与状态绿点</sub></td>
+    <td align="center"><sub>深色磨砂主题 · GPT-6.3 Astra 注入与 UTF-8 实时日志</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="./docs/images/preview-tutorial-light.png"><img src="./docs/images/preview-tutorial-light.png" alt="内置使用教程界面" /></a></td>
+    <td width="50%" align="center"><a href="./docs/images/preview-profile-dark.png"><img src="./docs/images/preview-profile-dark.png" alt="个人中心与深色模式设置" /></a></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>浅色主题 · 结构化新手使用教程卡片</sub></td>
+    <td align="center"><sub>深色主题 · 个人中心、版本号与一键切换外观</sub></td>
   </tr>
 </table>
 
